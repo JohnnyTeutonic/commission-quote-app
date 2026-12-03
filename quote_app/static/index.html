@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commission Quote</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Commission Quote</h1>
+    <p class="intro">Enter the loan details to generate a commission quote.</p>
+
+    <form id="quote-form" novalidate>
+      <div class="field">
+        <label for="loanAmount">Loan amount (AUD)</label>
+        <input id="loanAmount" name="loanAmount" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="e.g. 250000" aria-describedby="loanAmount-error">
+        <p class="field-error" id="loanAmount-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loanTermInMonths">Loan term (months)</label>
+        <input id="loanTermInMonths" name="loanTermInMonths" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="e.g. 36" aria-describedby="loanTermInMonths-error">
+        <p class="field-error" id="loanTermInMonths-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="riskBand">Risk band</label>
+        <select id="riskBand" name="riskBand" aria-describedby="riskBand-error">
+          <option value="">Select a risk band</option>
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+        <p class="field-error" id="riskBand-error" role="alert"></p>
+      </div>
+
+      <button type="submit" id="submit-button">Generate Quote</button>
+    </form>
+
+    <!-- aria-live: screen readers announce loading, errors and results as they appear. -->
+    <section id="status" aria-live="polite">
+      <p id="loading" class="loading" hidden>Generating quote…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div id="result" class="result" hidden>
+        <h2>Quote</h2>
+        <dl>
+          <dt>Quote ID</dt><dd id="result-quoteId"></dd>
+          <dt>Commission rate</dt><dd id="result-commissionRate"></dd>
+          <dt>Total commission</dt><dd id="result-totalCommission"></dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
